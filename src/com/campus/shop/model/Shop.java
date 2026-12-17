@@ -1,14 +1,24 @@
 package com.campus.shop.model;
 
 public class Shop {
-    String name;
-    Product[] items;
-    int count;
+    // Task 3: private fields
+    private String name;
+    private Product[] items;
+    private int count;
 
     public Shop(String name) {
         this.name = name;
         this.items = new Product[5];
         this.count = 0;
+    }
+
+    // Task 3: public getters
+    public String getName() {
+        return name;
+    }
+
+    public int getCount() {
+        return count;
     }
 
     public boolean addProduct(Product p) {
@@ -28,9 +38,10 @@ public class Shop {
         return sum;
     }
 
+    // Task 1: use getCode() because code is private
     Product findByCode(String code) {
         for (int i = 0; i < count; i++) {
-            if (items[i].code.equals(code)) {
+            if (items[i].getCode().equals(code)) {
                 return items[i];
             }
         }
